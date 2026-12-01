@@ -60,7 +60,7 @@ namespace Finbourne.Configuration.Sdk.Client
         public static readonly ExceptionFactory DefaultExceptionFactory = (methodName, response) =>
         {
             var status = (int)response.StatusCode;
-            if (response.StatusCode != 0 && status < 400)
+            if (response.StatusCode != 0 && status < 400 && string.IsNullOrEmpty(response.ErrorText))
             {
                 return null;
             }
